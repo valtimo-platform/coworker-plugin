@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker
 
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.plugin.domain.PluginProcessLink
 import com.ritense.processlink.domain.ActivityTypeWithEventName
 import com.ritense.processlink.repository.ValtimoPluginProcessLinkRepository
@@ -43,6 +41,8 @@ import org.operaton.bpm.engine.runtime.Execution
 import org.operaton.bpm.engine.runtime.ExecutionQuery
 import org.operaton.bpm.engine.runtime.ProcessInstance
 import org.operaton.bpm.engine.runtime.ProcessInstanceQuery
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.util.UUID
 
 class CoworkerProcessResumeServiceTest : BaseTest() {

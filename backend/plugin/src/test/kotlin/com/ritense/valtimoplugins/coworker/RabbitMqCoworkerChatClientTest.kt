@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.valtimoplugins.coworker.domain.ChatRequestData
 import com.ritense.valtimoplugins.coworker.domain.CoworkerEventType
 import com.ritense.valtimoplugins.coworker.domain.CoworkerRabbitMqProperties
@@ -33,6 +31,8 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.springframework.amqp.core.Message
 import org.springframework.amqp.rabbit.core.RabbitTemplate
+import tools.jackson.databind.JsonNode
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.nio.charset.StandardCharsets
 
 class RabbitMqCoworkerChatClientTest : BaseTest() {
