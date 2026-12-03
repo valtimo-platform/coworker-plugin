@@ -17,7 +17,7 @@
 package com.ritense.valtimoplugins.coworker.domain
 
 import com.fasterxml.jackson.annotation.JsonIgnore
-import com.fasterxml.jackson.databind.JsonNode
+import tools.jackson.databind.JsonNode
 
 /**
  * Hand-rolled CloudEvents envelope for a CoWorker `chat-request`, serialized as

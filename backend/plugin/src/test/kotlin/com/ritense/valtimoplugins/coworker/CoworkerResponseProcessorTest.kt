@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.valtimoplugins.coworker.domain.ProcessedCoworker
 import com.ritense.valtimoplugins.coworker.repository.ProcessedCoworkerRepository
 import com.ritense.valtimoplugins.coworker.service.CoworkerProcessResumeService
@@ -30,6 +29,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 class CoworkerResponseProcessorTest : BaseTest() {
     private val objectMapper = jacksonObjectMapper()

@@ -99,7 +99,7 @@ internal open class ReplyQueueDeclarations(
      * and guards it with a `ReentrantLock`, so the declare re-enters and gets the
      * connection being established.
      */
-    override fun onCreate(connection: Connection) {
+    override fun onCreate(connection: Connection?) {
         queues.forEach { declare(it) }
     }
 

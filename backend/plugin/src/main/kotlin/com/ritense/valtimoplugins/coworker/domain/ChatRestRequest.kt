@@ -17,7 +17,7 @@
 package com.ritense.valtimoplugins.coworker.domain
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
-import com.fasterxml.jackson.databind.JsonNode
+import tools.jackson.databind.JsonNode
 
 /**
  * Request body for the CoWorker server's **synchronous REST** chat endpoint

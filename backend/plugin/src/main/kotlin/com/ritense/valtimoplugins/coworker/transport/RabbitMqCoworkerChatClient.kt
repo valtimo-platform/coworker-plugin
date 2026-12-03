@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker.transport
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.coworker.domain.ChatRequestCloudEvent
 import com.ritense.valtimoplugins.coworker.domain.ChatRequestData
 import com.ritense.valtimoplugins.coworker.domain.CoworkerRabbitMqProperties
@@ -24,6 +23,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.amqp.core.Message
 import org.springframework.amqp.core.MessageProperties
 import org.springframework.amqp.rabbit.core.RabbitTemplate
+import tools.jackson.databind.ObjectMapper
 import java.nio.charset.StandardCharsets
 import java.time.Instant
 import java.util.UUID

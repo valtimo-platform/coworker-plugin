@@ -16,10 +16,11 @@
 
 package com.ritense.valtimoplugins.coworker.listener
 
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.plugin.domain.PluginConfiguration
 import com.ritense.plugin.events.PluginConfigurationDeletedEvent
 import com.ritense.plugin.repository.PluginConfigurationRepository
+import com.ritense.valtimo.contract.json.asIntLenient
+import com.ritense.valtimo.contract.json.asTextLenient
 import com.ritense.valtimoplugins.coworker.domain.CoworkerRabbitMqProperties
 import com.ritense.valtimoplugins.coworker.plugin.CoworkerPlugin
 import com.ritense.valtimoplugins.coworker.transport.CoworkerConnectionFactoryProvider
@@ -32,6 +33,7 @@ import org.springframework.beans.factory.DisposableBean
 import org.springframework.boot.context.event.ApplicationReadyEvent
 import org.springframework.context.event.EventListener
 import org.springframework.scheduling.annotation.Scheduled
+import tools.jackson.databind.node.ObjectNode
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
@@ -181,7 +183,12 @@ open class CoworkerReplyListenerManager(
             connection =
                 CoworkerRabbitMqProperties.of(
                     host = properties.textOrNull(RABBITMQ_HOST),
-                    port = properties.get(RABBITMQ_PORT)?.takeIf { it.isNumber || it.isTextual }?.asInt()?.takeIf { it > 0 },
+                    port =
+                        properties
+                            .get(RABBITMQ_PORT)
+                            ?.takeIf { it.isNumber || it.isString }
+                            ?.asIntLenient()
+                            ?.takeIf { it > 0 },
                     virtualHost = properties.textOrNull(RABBITMQ_VIRTUAL_HOST),
                     username = properties.textOrNull(RABBITMQ_USERNAME),
                     password = properties.textOrNull(RABBITMQ_PASSWORD),
@@ -191,7 +198,7 @@ open class CoworkerReplyListenerManager(
     }
 
     private fun ObjectNode.textOrNull(field: String): String? =
-        get(field)?.takeIf { it.isValueNode && !it.isNull }?.asText()?.takeIf { it.isNotBlank() }
+        get(field)?.takeIf { it.isValueNode && !it.isNull }?.asTextLenient()?.takeIf { it.isNotBlank() }
 
     /**
      * Reading a stored value has to coerce exactly as the publish path does, or the two
@@ -213,9 +220,9 @@ open class CoworkerReplyListenerManager(
             else ->
                 when {
                     node.isBoolean -> node.booleanValue()
-                    node.isNumber -> node.asInt() != 0
-                    node.isTextual ->
-                        when (node.textValue().trim().lowercase()) {
+                    node.isNumber -> node.asIntLenient() != 0
+                    node.isString ->
+                        when (node.stringValue().trim().lowercase()) {
                             "true" -> true
                             "false" -> false
                             else -> null
@@ -266,7 +273,11 @@ open class CoworkerReplyListenerManager(
     private fun stop(subscription: ReplySubscription) {
         containers.remove(subscription)?.let { container ->
             runCatching { container.destroy() }
-                .onFailure { logger.warn(it) { "Failed to stop CoWorker reply listener on '${subscription.replyQueue}'" } }
+                .onFailure {
+                    logger.warn(
+                        it,
+                    ) { "Failed to stop CoWorker reply listener on '${subscription.replyQueue}'" }
+                }
             logger.info { "Stopped listening for CoWorker replies on '${subscription.replyQueue}'" }
         }
         releaseDeclaration(subscription)

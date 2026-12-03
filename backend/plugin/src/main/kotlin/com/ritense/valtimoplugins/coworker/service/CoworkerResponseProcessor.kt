@@ -16,12 +16,12 @@
 
 package com.ritense.valtimoplugins.coworker.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.coworker.domain.ChatResponseCloudEvent
 import com.ritense.valtimoplugins.coworker.domain.CoworkerEventType
 import com.ritense.valtimoplugins.coworker.domain.ProcessedCoworker
 import com.ritense.valtimoplugins.coworker.repository.ProcessedCoworkerRepository
 import io.github.oshai.kotlinlogging.KotlinLogging
+import tools.jackson.databind.ObjectMapper
 
 /**
  * Parses and processes a raw CoWorker reply, driving [CoworkerProcessResumeService].

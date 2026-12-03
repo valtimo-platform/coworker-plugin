@@ -16,12 +16,10 @@
 
 package com.ritense.valtimoplugins.coworker
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.resource.domain.MetadataType
 import com.ritense.resource.service.TemporaryResourceStorageService
 import com.ritense.valtimo.contract.document.CaseDocumentResolver
 import com.ritense.valtimoplugins.coworker.domain.ChatRequestData
-import com.ritense.valtimoplugins.coworker.domain.ChatResponseData
 import com.ritense.valtimoplugins.coworker.listener.CoworkerReplyListenerManager
 import com.ritense.valtimoplugins.coworker.plugin.CoworkerPlugin
 import com.ritense.valtimoplugins.coworker.service.CoworkerDocumentResolver
@@ -33,7 +31,6 @@ import com.ritense.valueresolver.ValueResolverService
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.any
-import org.mockito.kotlin.anyOrNull
 import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
@@ -41,6 +38,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.util.UUID
 
 class CoworkerPluginTest : BaseTest() {
@@ -196,7 +194,7 @@ class CoworkerPluginTest : BaseTest() {
         assertThat(vars["coworkerType"]).isEqualTo("nl.valtimo.coworker.chat-error")
         assertThat(vars["coworkerError"]).isEqualTo("bad")
     }
-    */
+     */
 
     @Test
     fun `fills prompt placeholders with case data before publishing`() {
