@@ -21,7 +21,7 @@ import com.ritense.valtimo.contract.security.config.HttpConfigurerConfigurationE
 import com.ritense.valtimo.contract.security.config.HttpSecurityConfigurer
 import org.springframework.http.HttpMethod.GET
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher.pathPattern
 
 /**
  * Authorizes the plugin's config-time management endpoint (the coworker dropdown)
@@ -34,7 +34,7 @@ class CoworkerHttpSecurityConfigurer : HttpSecurityConfigurer {
             http.authorizeHttpRequests { requests ->
                 requests
                     .requestMatchers(
-                        antMatcher(GET, "/api/management/v1/coworker/{pluginConfigurationId}/coworkers"),
+                        pathPattern(GET, "/api/management/v1/coworker/{pluginConfigurationId}/coworkers"),
                     ).hasAuthority(ADMIN)
             }
         } catch (e: Exception) {

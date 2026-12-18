@@ -16,11 +16,11 @@
 
 package com.ritense.valtimoplugins.coworker
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.valtimoplugins.coworker.domain.CoworkerResultMapping
 import com.ritense.valtimoplugins.coworker.service.CoworkerResultMapper
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 class CoworkerResultMapperTest : BaseTest() {
     private val mapper = CoworkerResultMapper(jacksonObjectMapper())

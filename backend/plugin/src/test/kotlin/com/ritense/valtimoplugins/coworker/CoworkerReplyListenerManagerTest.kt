@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker
 
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.plugin.domain.PluginConfiguration
 import com.ritense.plugin.repository.PluginConfigurationRepository
 import com.ritense.valtimoplugins.coworker.domain.CoworkerRabbitMqProperties
@@ -31,6 +29,8 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 class CoworkerReplyListenerManagerTest : BaseTest() {
     private val objectMapper = jacksonObjectMapper()
@@ -146,7 +146,8 @@ class CoworkerReplyListenerManagerTest : BaseTest() {
         assertThat(manager().subscriptionOf(configuration("""{"replyQueue": "r"}"""))!!.connection.sslEnabled)
             .isNull()
         assertThat(
-            manager().subscriptionOf(configuration("""{"replyQueue": "r", "rabbitMqSslEnabled": "ja"}"""))!!
+            manager()
+                .subscriptionOf(configuration("""{"replyQueue": "r", "rabbitMqSslEnabled": "ja"}"""))!!
                 .connection.sslEnabled,
         ).isNull()
     }

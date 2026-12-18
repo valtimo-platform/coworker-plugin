@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.valtimoplugins.coworker.service.PromptTemplateResolver
 import com.ritense.valueresolver.ValueResolverService
 import org.assertj.core.api.Assertions.assertThat
@@ -29,6 +28,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 class PromptTemplateResolverTest : BaseTest() {
     private val objectMapper = jacksonObjectMapper()

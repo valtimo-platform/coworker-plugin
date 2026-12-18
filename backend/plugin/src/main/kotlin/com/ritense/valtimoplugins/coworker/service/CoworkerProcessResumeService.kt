@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.authorization.annotation.RunWithoutAuthorization
 import com.ritense.plugin.domain.PluginProcessLink
 import com.ritense.processlink.domain.ActivityTypeWithEventName
@@ -29,6 +28,7 @@ import org.operaton.bpm.engine.RuntimeService
 import org.operaton.bpm.engine.runtime.Execution
 import org.operaton.bpm.model.bpmn.instance.CatchEvent
 import org.operaton.bpm.model.bpmn.instance.MessageEventDefinition
+import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 
 /**
@@ -259,7 +259,9 @@ open class CoworkerProcessResumeService(
         val model = repositoryService.getBpmnModelInstance(processLink.processDefinitionId)
         val element = model.getModelElementById<CatchEvent>(processLink.activityId)
         val messageEventDefinition =
-            element.eventDefinitions
+            element
+                ?.eventDefinitions
+                .orEmpty()
                 .filterIsInstance<MessageEventDefinition>()
                 .firstOrNull()
                 ?: throw IllegalStateException(

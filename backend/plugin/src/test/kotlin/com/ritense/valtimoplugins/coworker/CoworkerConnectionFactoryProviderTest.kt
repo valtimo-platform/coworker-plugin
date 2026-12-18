@@ -106,7 +106,9 @@ class CoworkerConnectionFactoryProviderTest : BaseTest() {
         // An app talking amqps:// — setting just a username must not drop back to plaintext.
         val secureApplicationFactory =
             CachingConnectionFactory(
-                com.rabbitmq.client.ConnectionFactory().apply { useSslProtocol(SSLContext.getDefault()) },
+                com.rabbitmq.client
+                    .ConnectionFactory()
+                    .apply { useSslProtocol(SSLContext.getDefault()) },
             ).apply { setHost("secure-host") }
         val secureProvider = CoworkerConnectionFactoryProvider(secureApplicationFactory)
 
@@ -152,7 +154,9 @@ class CoworkerConnectionFactoryProviderTest : BaseTest() {
     fun `TLS can be turned off explicitly for a broker that does not use it`() {
         val secureApplicationFactory =
             CachingConnectionFactory(
-                com.rabbitmq.client.ConnectionFactory().apply { useSslProtocol(SSLContext.getDefault()) },
+                com.rabbitmq.client
+                    .ConnectionFactory()
+                    .apply { useSslProtocol(SSLContext.getDefault()) },
             )
         val secureProvider = CoworkerConnectionFactoryProvider(secureApplicationFactory)
 

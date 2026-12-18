@@ -16,9 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker.plugin
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.TextNode
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
@@ -42,6 +39,9 @@ import com.ritense.valtimoplugins.coworker.transport.RabbitMqCoworkerChatClient
 import com.ritense.valtimoplugins.coworker.transport.RestCoworkerChatClient
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.StringNode
 
 @Plugin(
     key = CoworkerPlugin.PLUGIN_KEY,
@@ -268,7 +268,7 @@ class CoworkerPlugin(
         try {
             objectMapper.readTree(raw)
         } catch (_: Exception) {
-            TextNode.valueOf(raw)
+            StringNode.valueOf(raw)
         }
 
     companion object {

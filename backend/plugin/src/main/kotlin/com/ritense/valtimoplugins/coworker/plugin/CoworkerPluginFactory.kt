@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.coworker.plugin
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.PluginFactory
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimo.contract.document.CaseDocumentResolver
@@ -25,6 +24,7 @@ import com.ritense.valtimoplugins.coworker.service.CoworkerDocumentResolver
 import com.ritense.valtimoplugins.coworker.service.PromptTemplateResolver
 import com.ritense.valtimoplugins.coworker.transport.RabbitMqCoworkerChatClient
 import com.ritense.valtimoplugins.coworker.transport.RestCoworkerChatClient
+import tools.jackson.databind.ObjectMapper
 
 open class CoworkerPluginFactory(
     pluginService: PluginService,
